@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="查看好居所房源照片、空間資訊與刊登說明。">
+<title>房源詳情｜好居所 HOMELY</title>
+<link rel="stylesheet" href="./style.css?v=unified-width-10">
+<link rel="stylesheet" href="./property.css?v=bookings-5">
+<script src="./listings-demo.js?v=1" defer></script>
+<script src="./mortgage.js?v=1" defer></script><script src="./assets/booking.js?v=1" defer></script><script src="./property.js?v=bookings-3" defer></script>
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/homely-icon-v1-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./assets/homely-icon-v1-192.png">
+<meta name="apple-mobile-web-app-title" content="好居所">
+<meta name="application-name" content="好居所">
+</head>
+<body class="property-page"><div style="padding:12px;background:#fff2c6;color:#493c12;text-align:center">好居所 GitHub 測試版｜全部為示範房源，未連接正式站；後台、預約、LINE／FB 未啟用。</div>
+<header class="property-header"><a class="brand" href="./"><span class="brand-icon" aria-hidden="true">⌂</span>好居所<span class="brand-en">HOMELY</span></a><nav aria-label="主選單"><a class="nav" href="./?mode=rent">找租屋</a><a class="nav" href="./?mode=sale">買好房</a></nav><a class="property-header-back" href="./">探索更多空間 ↗</a></header>
+<main class="property-main">
+<nav class="property-breadcrumb" aria-label="麵包屑"><a href="./">首頁</a><span aria-hidden="true">／</span><a id="browse-link" href="./?mode=rent">房源列表</a><span aria-hidden="true">／</span><span aria-current="page">房源詳情</span></nav>
+<section id="load-state" class="property-state" aria-live="polite" aria-busy="true"><span class="property-kicker">HOMELY · SPACE & LIVING</span><h1 id="state-title">正在讀取房源…</h1><p id="state-message">請稍候，為你載入空間資訊。</p><button id="retry" class="property-button" hidden>重新讀取</button><a href="./" class="property-text-link">返回房源列表 →</a></section>
+<article id="property" hidden>
+<div id="demo-notice" class="property-notice" hidden><strong>展示房源 · 非實際刊登</strong><span>此頁為網站展示資料，照片僅為空間風格示意，並非此地址的實際物件；不提供預約或聯絡服務。</span></div>
+<div class="property-heading"><div><div class="property-kicker" id="listing-label"></div><h1 id="property-title"></h1><p id="property-location" class="property-location"></p></div><div class="property-actions"><button id="favorite" class="property-button property-button-light" aria-pressed="false">♡ 收藏房源</button><button id="share" class="property-button property-button-light">↗ 分享</button></div></div>
+<div id="share-fallback" class="property-share" hidden><label for="share-url">複製下方連結分享房源</label><input id="share-url" type="text" readonly><button id="share-close" class="property-button property-button-light">關閉</button></div>
+<div class="property-layout">
+<div class="property-content">
+<section class="property-gallery" aria-label="房源照片"><div class="property-photo-stage"><img id="main-photo" alt="" hidden><p id="photo-empty" hidden>刊登者尚未提供照片</p><div class="property-photo-toolbar"><span id="photo-count" aria-live="polite">0 / 0</span><div><button id="previous-photo" aria-label="上一張照片">←</button><button id="next-photo" aria-label="下一張照片">→</button></div></div></div><div id="thumbnails" class="property-thumbnails" aria-label="選擇照片"></div><p id="photo-caption" class="property-caption"></p></section>
+<section class="property-section"><div class="property-section-heading"><span class="property-kicker">THE DETAILS</span><h2>認識這個空間</h2></div><dl id="facts" class="property-facts"></dl><div id="tags" class="property-tags"></div></section>
+<section class="property-section"><div class="property-section-heading"><span class="property-kicker">ABOUT THIS SPACE</span><h2>房源說明</h2></div><p id="description" class="property-description"></p></section>
+<section id="video-section" class="property-section" hidden><div class="property-section-heading"><span class="property-kicker">A CLOSER LOOK</span><h2>房源影片</h2></div><video id="property-video" controls playsinline preload="metadata" aria-label="刊登者上傳的房源影片"></video><p id="video-error" class="property-caption" hidden>影片暫時無法播放，請稍後重試。</p></section>
+</div>
+<aside class="property-summary" aria-label="價格與重點資訊"><span class="property-kicker" id="price-label">租金</span><div class="property-price"><strong id="price"></strong><span id="price-unit"></span></div><div id="quick-specs" class="property-quick-specs"></div><section id="mortgage" class="mortgage" hidden aria-label="房貸試算"><div class="mortgage-heading"><h2>房貸試算</h2><span>依據您的設定值計算</span></div><p id="mortgage-assumptions" class="mortgage-assumptions"></p><div id="mortgage-results" aria-live="polite"><p id="mortgage-period" class="mortgage-period"></p><p id="mortgage-grace" hidden>寬限期每月利息 <strong id="mortgage-interest"></strong> 元</p><div class="mortgage-result"><span>本息平均攤還</span><div><strong id="mortgage-payment"></strong><small> 元／月</small></div></div><div class="mortgage-result"><span>本金平均攤還<span class="mortgage-first">（首月）</span></span><div><strong id="mortgage-principal"></strong><small> 元／月</small></div></div></div><p id="mortgage-error" role="alert"></p><details class="mortgage-settings"><summary>調整試算條件</summary><form id="mortgage-form" novalidate><label>物件總價（萬元）<input name="price" aria-label="物件總價（萬元）" type="number" min="0.0001" max="100000000" step="any" required></label><label>自備款（%）<input name="down" aria-label="自備款百分比" type="number" min="0" max="100" step="any" required></label><label>貸款年限（年）<input name="years" aria-label="貸款年限" type="number" min="1" max="50" step="1" required></label><label>寬限期（年）<input name="grace" aria-label="寬限期" type="number" min="0" max="49" step="1" required></label><label>固定年利率（%）<input name="rate" aria-label="固定年利率" type="number" min="0" max="30" step="any" required></label><button class="property-button" type="submit">重新試算</button></form></details><p class="mortgage-note">僅供參考，非銀行報價或核貸承諾。以固定利率、每月繳款估算；金額四捨五入至元，未含稅費、保險及銀行費用。調整試算總價不會修改房源售價。</p></section><div class="property-summary-note"><strong>讓資訊透明，讓選擇安心。</strong><p id="listing-disclaimer">房源資訊由刊登者提供；實際屋況、費用及交易條件，請以現場與雙方確認為準。</p></div><a id="more-link" href="./?mode=rent" class="property-button">探索更多租屋 →</a><p class="property-reference" id="property-reference"></p><section class="viewing-booking" aria-labelledby="booking-heading"><h2 id="booking-heading">預約看屋</h2><p>留下方便聯繫的時段，由專人與您確認看屋安排。</p><form id="booking-form"><fieldset id="booking-fields"><label>方便聯繫／看屋時段<select name="slot" required><option value="any">時間皆可，請與我聯繫</option><option value="morning">上午 09:00–12:00</option><option value="afternoon">下午 12:00–18:00</option><option value="evening">晚上 18:00–21:00</option></select></label><label>姓名 *<input name="name" autocomplete="name" maxlength="60" required placeholder="您的姓名"></label><label>聯絡電話 *<input name="phone" type="tel" autocomplete="tel" maxlength="24" required pattern="[+0-9 ()-]{7,24}" placeholder="請填寫可聯繫的電話"></label><label class="booking-honey" aria-hidden="true">網站<input name="website" tabindex="-1" autocomplete="off"></label><label class="booking-consent"><input name="consent" type="checkbox" required><span>我同意提供上述資料予本網站管理員，僅用於聯繫與安排本次看屋。</span></label></fieldset><button id="booking-submit" type="submit" class="property-button">送出預約需求</button><p id="booking-message" role="status" aria-live="polite"></p><p class="booking-http">目前為 HTTP 測試站，請勿填寫真實個人資料。</p></form></section></aside>
+</div>
+<a id="bottom-back" href="./?mode=rent" class="property-bottom-back">← 返回房源列表</a>
+</article>
+<noscript><p class="property-notice">此頁需要 JavaScript 才能載入房源。請開啟 JavaScript 後重新整理。</p></noscript>
+</main>
+<footer class="property-footer"><a class="brand" href="./">好居所 <span class="brand-en">HOMELY</span></a><span>尋找空間，也尋找喜歡的生活。</span><a href="./">回到首頁 ↑</a></footer>
+<div id="property-toast" class="property-toast" role="status" aria-live="polite"></div>
+</body>
+</html>
